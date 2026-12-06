@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project 2: Medical Time Series: Early Prediction of Intraoperative Hypotension (VitalDB) · Time Series Analysis and Forecasting</title>
+  <meta name="description" content="Time Series Analysis and Forecasting — EP16.TOKT11122, Faculty of Data Science and Artificial Intelligence, National Economics University.">
+  <link rel="canonical" href="https://nghianguyen7171.github.io/ts_course/">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#top">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="img/NEU%20logo.png" alt="National Economics University logo">
+        <img class="brand-logo" src="img/FDA%20logo.png" alt="Faculty of Data Science and Artificial Intelligence logo">
+        <img class="brand-logo" src="img/bai.png" alt="Business AI Lab logo">
+        <span class="brand-text">
+          <span class="brand-course">Time Series</span>
+          <span class="brand-dept">National Economics University</span>
+        </span>
+      </a>
+  
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html#general">General</a>
+        <a href="index.html#instructor">Instructor</a>
+        <a href="index.html#resources">Resources</a>
+        <a href="index.html#assessment">Assessment</a>
+        <a href="index.html#schedule">Schedule</a>
+        <a href="topics.html" class="is-active" aria-current="page">Projects</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero topic-hero">
+  <div class="wrap topic-hero-inner">
+    <div>
+      <p class="hero-eyebrow">Project 2</p>
+      <h1 class="hero-title">Medical Time Series: Early Prediction of Intraoperative Hypotension (VitalDB)</h1>
+      <p class="cta-row">
+        <a class="btn" href="https://colab.research.google.com/github/nghianguyen7171/ts_course/blob/main/notebooks/projects/Medical_starter.ipynb">Starter notebook</a>
+        <a class="btn btn-quiet" href="topics.html">All projects</a>
+      </p>
+    </div>
+    <img class="topic-hero-img" src="Topic/2.Medical_VitalDB_Hypotension/medical.jpeg" alt="Medical Time Series: Early Prediction of Intraoperative Hypotension (VitalDB)">
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <article class="prose prose-narrow">
+      <h2>Overview</h2>
+<p>This project mirrors Project 1 in structure (regression + classification, mandatory baselines, walk-forward evaluation, final report) but uses intraoperative vital signs. Intraoperative hypotension—typically defined as mean arterial pressure (MAP) below 65 mmHg—is common during surgery and linked to postoperative complications. An early warning system can give clinicians time to intervene before the event.</p>
+<h2>Data</h2>
+<ul>
+<li><strong>Source:</strong> <a href="https://vitaldb.net/">VitalDB</a> open dataset (PhysioNet open access; 6,388 surgical cases), via the <code>vitaldb</code> Python package</li>
+<li><strong>Main tracks:</strong> <code>Solar8000/ART_MBP</code> (MAP), <code>Solar8000/HR</code>, <code>Solar8000/PLETH_SPO2</code></li>
+<li><strong>Cohort:</strong> the instructor will release a curated cohort with a <strong>fixed case-level</strong> train / validation / test split — <strong>use that split</strong></li>
+</ul>
+<p>The snippet below is <strong>for exploration only</strong> (not the graded cohort):</p>
+<pre><code class="language-python">import vitaldb
+
+caseids = vitaldb.find_cases([&quot;ART_MBP&quot;])
+# Load one case; resample to 1-minute values in your pipeline
+vals = vitaldb.load_case(caseids[0], [&quot;Solar8000/ART_MBP&quot;, &quot;Solar8000/HR&quot;, &quot;Solar8000/PLETH_SPO2&quot;], 1 / 60)
+</code></pre>
+<h2>Tasks</h2>
+<ol>
+<li><strong>(R) Regression</strong> — forecast MAP <strong>5 minutes ahead</strong>.</li>
+<li><strong>(C) Classification</strong> — predict whether a hypotension event (MAP &lt; 65 mmHg sustained ≥ 1 minute) occurs within the <strong>next 5 minutes</strong> (optional horizons: 10 and 15 minutes).</li>
+</ol>
+<h2>Rules</h2>
+<ul>
+<li>Split <strong>by case</strong> (each case belongs to exactly one of train / validation / test).</li>
+<li>Keep time order <strong>within</strong> each case.</li>
+<li>Treat artifacts (MAP &lt; 20 or &gt; 200 mmHg) as missing.</li>
+<li>Use only information available at prediction time (no leakage from the future).</li>
+<li>Fit scalers on <strong>training cases only</strong>.</li>
+<li>Mandatory <strong>baselines</strong>: naive last value, case mean, and a threshold rule on current MAP.</li>
+</ul>
+<h2>Evaluation</h2>
+<table>
+<thead>
+<tr>
+<th>Track</th>
+<th>Metrics</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>(R)</td>
+<td>MAE, RMSE</td>
+</tr>
+<tr>
+<td>(C)</td>
+<td>AUROC, AUPRC, sensitivity at a fixed false-alarm rate, false alarms per hour, warning lead time</td>
+</tr>
+</tbody></table>
+<p><strong>Hard subset (required):</strong> also evaluate on times where the <strong>current MAP is not already &lt; 75 mmHg</strong>, to show whether the model <em>predicts</em> hypotension rather than merely detecting it.</p>
+<h2>Milestones (by seminar)</h2>
+<table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Focus</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>S1</td>
+<td>Data; ΔMAP, rolling variability, drop from case baseline</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>EDA; artifact smoothing; decomposition</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Stationarity; ARMA on MAP</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>ARIMA baseline forecasts</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>MAP variability + lower-tail risk</td>
+</tr>
+<tr>
+<td>S6</td>
+<td>ML pipeline; walk-forward; alarm simulation (“clinical backtest”)</td>
+</tr>
+<tr>
+<td>L7</td>
+<td>Optional LSTM on MAP / HR / SpO₂</td>
+</tr>
+<tr>
+<td>Week 15</td>
+<td>Final report + presentation</td>
+</tr>
+</tbody></table>
+<h2>Grading rubric (both projects)</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Weight</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Research question</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Feature engineering without leakage</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Baselines and comparison</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Time-ordered evaluation</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Results tables / figures</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Limitations</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Slides / presentation</td>
+<td>10</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>100</strong></td>
+</tr>
+</tbody></table>
+<h2>Deliverables</h2>
+<ul>
+<li>Report (PDF), following <a href="Final/final_presentation_guide.html"><code>Final/final_presentation_guide.html</code></a></li>
+<li>Notebook / code link</li>
+<li>Presentation slides</li>
+</ul>
+<h2>Citation</h2>
+<p>When using VitalDB, cite: Lee et al., <em>Scientific Data</em> <strong>9</strong>, 279 (2022).</p>
+
+    </article>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="prose prose-narrow">
+      <h2>Starter notebook</h2>
+      <p>
+        The starter notebook contains installation instructions and data loading
+        code to help you get started with this project.
+      </p>
+      <p class="cta-row">
+        <a class="btn" href="https://colab.research.google.com/github/nghianguyen7171/ts_course/blob/main/notebooks/projects/Medical_starter.ipynb">Open starter notebook in Colab</a>
+      </p>
+      <p>
+        <strong>Note:</strong> open the notebook in Colab, or download it from the
+        public course notebooks folder to run locally in Jupyter.
+      </p>
+
+      <h2>Getting started</h2>
+      <p>This project includes:</p>
+      <ul>
+        <li><strong>Project brief</strong> — detailed implementation guide (this page)</li>
+        <li><strong>Starter notebook</strong> — installation and data loading code (Colab link above)</li>
+        <li><strong>Featured image</strong> — visual representation of the project</li>
+      </ul>
+      <p class="cta-row">
+        <a class="btn btn-quiet" href="topics.html">← Back to all projects</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-course">Time Series Analysis and Forecasting</p>
+        <p class="footer-meta">EP16.TOKT11122 · 3 credits · Compulsory</p>
+      </div>
+      <div>
+        <p class="footer-meta">Faculty of Data Science and Artificial Intelligence</p>
+        <p class="footer-meta"><a href="https://neu.edu.vn">National Economics University</a></p>
+        
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

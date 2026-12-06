@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Time Series Analysis and Forecasting</title>
+  <meta name="description" content="Time Series Analysis and Forecasting — EP16.TOKT11122, Faculty of Data Science and Artificial Intelligence, National Economics University.">
+  <link rel="canonical" href="https://nghianguyen7171.github.io/ts_course/">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#top">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="img/NEU%20logo.png" alt="National Economics University logo">
+        <img class="brand-logo" src="img/FDA%20logo.png" alt="Faculty of Data Science and Artificial Intelligence logo">
+        <img class="brand-logo" src="img/bai.png" alt="Business AI Lab logo">
+        <span class="brand-text">
+          <span class="brand-course">Time Series</span>
+          <span class="brand-dept">National Economics University</span>
+        </span>
+      </a>
+  
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#general">General</a>
+        <a href="#instructor">Instructor</a>
+        <a href="#resources">Resources</a>
+        <a href="#assessment">Assessment</a>
+        <a href="#schedule">Schedule</a>
+        <a href="topics.html" >Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+  <div class="wrap">
+    <p class="hero-eyebrow">EP16.TOKT11122 · Compulsory</p>
+    <h1 class="hero-title">Time Series Analysis and Forecasting</h1>
+    <dl class="hero-facts">
+      <div><dt>Credits</dt><dd>3</dd></div>
+      <div><dt>Lecture</dt><dd>30 h</dd></div>
+      <div><dt>Lab</dt><dd>15 h</dd></div>
+      <div><dt>Self-study</dt><dd>90 h</dd></div>
+    </dl>
+    <p class="cta-row">
+      <a class="btn" href="topics.html">Course projects</a>
+      <a class="btn btn-quiet" href="#schedule">Schedule</a>
+      <a class="btn btn-quiet" href="https://drive.google.com/drive/folders/1wMdddMAbIm2vQnrP7imtpy4y5yBBeEmX?usp&#x3D;sharing">Student Desk</a>
+    </p>
+  </div>
+</section>
+<section id="general" class="section">
+  <div class="wrap">
+    <h2 class="section-title">1. General information</h2>
+    <div class="table-scroll">
+      <table class="schedule info-table">
+        <tbody>
+          <tr><th scope="row">Course title</th><td>Time Series Analysis and Forecasting</td></tr>
+          <tr><th scope="row">Course code</th><td>EP16.TOKT11122</td></tr>
+          <tr><th scope="row">Type</th><td>Compulsory</td></tr>
+          <tr><th scope="row">Credits / hours</th><td>3 credits · Lecture: 30h · Lab: 15h · Self-study: 90h</td></tr>
+          <tr><th scope="row">Prerequisites</th><td>EP16.TOKT1145; EP16.TOKT11108</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section id="instructor" class="section section-alt">
+  <div class="wrap">
+    <h2 class="section-title">2. Department and instructors</h2>
+    <p class="section-note">
+      <strong>Department:</strong> Faculty of Data Science and Artificial Intelligence, National Economics University.<br>
+      <strong>Address:</strong> Suite 1613, Building A1, NEU
+    </p>
+    <div class="people-grid">
+      <div class="person">
+        <img class="person-photo" src="img/author.png" alt="Photograph of Dr. Trong-Nghia Nguyen">
+        <div class="person-info">
+          <p class="person-role">Instructor</p>
+          <p class="person-name">Dr. Trong-Nghia Nguyen</p>
+          <p class="person-line"><a href="mailto:nghiant@neu.edu.vn">nghiant@neu.edu.vn</a></p>
+          <p class="person-line"><a href="http://nghianguyen7171.github.io/">http://nghianguyen7171.github.io/</a></p>
+          <p class="person-line">Office hours: To be determined</p>
+        </div>
+      </div>
+      <div class="person">
+        <img class="person-photo" src="img/tranhung.jpg" alt="Photograph of Dr. Hung Tran">
+        <div class="person-info">
+          <p class="person-role">Instructor</p>
+          <p class="person-name">Dr. Hung Tran</p>
+          <p class="person-line"><a href="mailto:hung.tran@neu.edu.vn">hung.tran@neu.edu.vn</a></p>
+          <p class="person-line"><a href="https://fda.neu.edu.vn/fda-members/ts-tran-hung/">https://fda.neu.edu.vn/fda-members/ts-tran-hung/</a></p>
+          <p class="person-line">Office hours: To be determined</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="description" class="section">
+  <div class="wrap">
+    <h2 class="section-title">3. Course description</h2>
+    <div class="prose prose-narrow"><p>This course provides a practical introduction to time series analysis and
+forecasting with applications in finance, economics, and healthcare. Students
+use Python (NumPy, Pandas, Matplotlib, Statsmodels, scikit-learn, and
+optionally deep learning frameworks) to work with real-world time-indexed
+data.</p>
+<p>Core topics include time series concepts and components, exploratory analysis,
+stationarity, ARIMA and SARIMA models. In the later weeks, students are
+introduced to machine learning and deep learning methods for time series, such
+as tree-based models and simple recurrent or convolutional neural networks.</p>
+<p>Assessment combines attendance and in-class participation, two midterms
+(a written exam and a group project), and a written final exam.</p>
+</div>
+  </div>
+</section>
+<section id="resources" class="section section-alt">
+  <div class="wrap">
+    <h2 class="section-title">4. Learning resources</h2>
+    <div class="prose prose-narrow">
+      <p><strong>Main textbooks</strong></p>
+      <ul>
+        
+        <li>Gebhard Kirchgässner, Jürgen Wolters (2013). <cite>Introduction to Modern Time Series Analysis</cite>.</li>
+        
+        <li>Wes McKinney (2022). <cite>Python for Data Analysis</cite>.</li>
+        
+        <li>Eryk Lewinson (2022). <cite>Python for Finance Cookbook</cite>.</li>
+        
+      </ul>
+      <p>
+        <strong>Further reading:</strong>
+        Atwan (2022); Huang &amp; Petukhina (2022); Auffarth (2021); Lazzeri (2020).
+        Online notes: <a href="https://online.stat.psu.edu/stat510/">PSU STAT 510</a>.
+        <strong>Student Desk</strong> (templates, notebooks, extras):
+        <a href="https://drive.google.com/drive/folders/1wMdddMAbIm2vQnrP7imtpy4y5yBBeEmX?usp&#x3D;sharing">Google Drive</a>.
+      </p>
+      <p>
+        Course notebooks (run on Colab, Kaggle or locally):
+        <a href="https://github.com/nghianguyen7171/ts_course/tree/main/notebooks">github.com/nghianguyen7171/ts_course/tree/main/notebooks</a>.
+        Offline data snapshot (Kaggle):
+        <a href="https://www.kaggle.com/datasets/trongnghia7171/ts-course-data">trongnghia7171/ts-course-data</a>.
+      </p>
+    </div>
+  </div>
+</section>
+<section id="objectives" class="section">
+  <div class="wrap">
+    <h2 class="section-title">5. Learning goals</h2>
+    <div class="prose prose-narrow">
+      <ul>
+        <li>Understand core time series concepts (trend, seasonality, cyclicity, noise) and their use in finance, economics, and healthcare.</li><li>Use Python to load, preprocess, visualize, and explore time series, including ACF/PACF, decomposition, and stationarity checks.</li><li>Build, diagnose, and forecast with classical models (AR/MA/ARIMA/SARIMA) following Box–Jenkins practice.</li><li>Apply basic machine learning and deep learning methods for time series and compare them with classical baselines.</li><li>Work independently and in teams to interpret results and communicate findings clearly in writing and presentations.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section id="assessment" class="section section-alt">
+  <div class="wrap">
+    <h2 class="section-title">6. Course assessment</h2>
+    <div class="table-scroll">
+      <table class="schedule">
+        <thead>
+          <tr>
+            <th scope="col">Type</th>
+            <th scope="col">Content</th>
+            <th scope="col">Criteria</th>
+            <th scope="col" class="col-week">Weight</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="lec-title">Attendance</span></td>
+            <td>Class attendance and participation</td>
+            <td>Full attendance earns a base score of 8/10. Each correct in-class contribution or completed exercise adds +0.25 (bonus point) to Attendance.</td>
+            <td class="col-week"><strong>10%</strong></td>
+          </tr>
+          <tr>
+            <td><span class="lec-title">Midterm</span></td>
+            <td>Two components (written exam + group project)</td>
+            <td>See Midterm 1 and Midterm 2 below.</td>
+            <td class="col-week"><strong>40%</strong></td>
+          </tr>
+          <tr class="row-sub">
+            <td><span class="lec-title">↳ Midterm 1</span></td>
+            <td>Written exam</td>
+            <td>Individual written midterm.</td>
+            <td class="col-week"><strong>20%</strong></td>
+          </tr>
+          <tr class="row-sub">
+            <td><span class="lec-title">↳ Midterm 2</span></td>
+            <td>Group project</td>
+            <td>Team project assignment.</td>
+            <td class="col-week"><strong>20%</strong></td>
+          </tr>
+          <tr>
+            <td><span class="lec-title">Final exam</span></td>
+            <td>Written exam</td>
+            <td>Individual written final examination.</td>
+            <td class="col-week"><strong>50%</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose prose-narrow">
+      <ul><li>Bonus overflow: once Attendance reaches 10/10, any remaining bonus points are doubled and added to Midterm 1. If Midterm 1 is already 10/10, the excess continues to Midterm 2.</li><li>Midterm totals 40%: Midterm 1 (written, 20%) + Midterm 2 (group project, 20%).</li></ul>
+    </div>
+  </div>
+</section>
+<section id="schedule" class="section">
+  <div class="wrap">
+    <h2 class="section-title">7. Teaching plan (15 weeks)</h2>
+    <p class="section-note">
+      Lecture weeks introduce material; the following seminar week practises it.
+      Material links appear when that week’s resources are ready. The written
+      final exam is held in the exam period (outside these 15 weeks).
+    </p>
+
+    <div class="table-scroll">
+      <table class="schedule">
+        <thead>
+          <tr>
+            <th scope="col" class="col-week">Week</th>
+            <th scope="col" class="col-type">Format</th>
+            <th scope="col">Content highlights</th>
+            <th scope="col" class="col-due">Activities / Assessment</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="">
+            <td class="col-week">1</td>
+            <td class="col-type"><span class="pill pill-Lecture">Lecture (L1)</span></td>
+            <td>
+              <span class="lec-title">Course introduction; time series concepts; OHLCV data; prices vs. simple/log returns; volatility and drawdown; baselines; time-ordered train/test split and data leakage; NumPy/Pandas for time series</span>
+                <ul class="mat-list">
+                  <li><a href="slides/L1_Time_Series_Foundations.pdf">Download Slides</a></li><li><a href="https://colab.research.google.com/github/nghianguyen7171/ts_course/blob/main/notebooks/L1_demo_A_finance.ipynb">Demo A: AAPL (Colab)</a></li><li><a href="https://colab.research.google.com/github/nghianguyen7171/ts_course/blob/main/notebooks/L1_demo_B_vitaldb.ipynb">Demo B: VitalDB (Colab)</a></li>
+                </ul>
+            </td>
+            <td class="col-due">Lecture + live demo (Kaggle / Colab / local)</td>
+          </tr>
+          <tr class="">
+            <td class="col-week">2</td>
+            <td class="col-type"><span class="pill pill-Seminar">Seminar (S1)</span></td>
+            <td>
+              <span class="lec-title">Data collection (yfinance + one healthcare series); resampling and rolling statistics; returns, volatility, drawdown</span>
+                <ul class="mat-list">
+                  <li><a href="slides/L1_Time_Series_Foundations.pdf">Exercises 1–11 (L1 slides, pp. 64–74)</a></li><li><a href="https://github.com/nghianguyen7171/ts_course/tree/main/notebooks">Notebooks: &#x27;Your turn&#x27; sections</a></li>
+                </ul>
+            </td>
+            <td class="col-due">Board exercises on L1 + notebook exercises; project milestone S1 (groups, track, first plots)</td>
+          </tr>
+          <tr class="row-unreleased">
+            <td class="col-week">3</td>
+            <td class="col-type"><span class="pill pill-Lecture">Lecture (L2)</span></td>
+            <td>
+              <span class="lec-title">Exploratory data analysis (distributions, outliers, correlation); trend/seasonality/noise; SMA/EMA; STL decomposition; exponential smoothing (SES, Holt, Holt–Winters)</span>
+            </td>
+            <td class="col-due">Lecture + code walkthrough</td>
+          </tr>
+          <tr class="row-unreleased">
+            <td class="col-week">4</td>
+            <td class="col-type"><span class="pill pill-Seminar">Seminar (S2)</span></td>
+            <td>
+              <span class="lec-title">EDA on project data; STL decomposition; SMA vs. EMA; Holt–Winters forecasting</span>
+            </td>
+            <td class="col-due">Exercises on L2</td>
+          </tr>
+          <tr class="row-unreleased">
+            <td class="col-week">5</td>
+            <td class="col-type"><span class="pill pill-Lecture">Lecture (L3)</span></td>
+            <td>
+              <span class="lec-title">Stationarity, random walk, differencing; ACF/PACF; ADF test; AR/MA/ARMA models; AIC/BIC; residual diagnostics</span>
+            </td>
+            <td class="col-due">Lecture + worked examples</td>
+          </tr>
+          <tr class="">
+            <td class="col-week">6</td>
+            <td class="col-type"><span class="pill pill-Seminar">Seminar (S3)</span></td>
+            <td>
+              <span class="lec-title">Hand-calculated ACF problem set; ADF tests; fitting and interpreting ARMA models</span>
+                <ul class="mat-list">
+                  <li><a href="acf_problem_set_no_solutions.html">Exercises: ACF Problem Set</a></li><li><a href="idea/week6_7_exercise/health_practice_exercises.html">Lab: Healthcare (Stationarity/ARMA)</a></li>
+                </ul>
+            </td>
+            <td class="col-due">Exercises on L3</td>
+          </tr>
+          <tr class="row-unreleased">
+            <td class="col-week">7</td>
+            <td class="col-type"><span class="pill pill-Lecture">Lecture (L4)</span></td>
+            <td>
+              <span class="lec-title">ARIMA and the Box–Jenkins methodology; seasonality and SARIMA; short extension to SARIMAX; one-step vs. multi-step forecasting and forecast evaluation</span>
+            </td>
+            <td class="col-due">Lecture + worked example</td>
+          </tr>
+          <tr class="">
+            <td class="col-week">8</td>
+            <td class="col-type"><span class="pill pill-Seminar">Seminar (S4)</span></td>
+            <td>
+              <span class="lec-title">ARIMA/SARIMA on real data; midterm review</span>
+                <ul class="mat-list">
+                  <li><a href="https://www.kaggle.com/code/trongnghia7171/arima-example">Practice Notebook: ARIMA</a></li><li><a href="https://www.kaggle.com/code/trongnghia7171/sarima-example">Practice Notebook: SARIMA</a></li>
+                </ul>
+            </td>
+            <td class="col-due">Exercises on L4</td>
+          </tr>
+          <tr class="">
+            <td class="col-week">9</td>
+            <td class="col-type"><span class="pill pill-Exam">Exam</span></td>
+            <td>
+              <span class="lec-title">Midterm written exam (covers L1–L4); group and project track confirmation</span>
+            </td>
+            <td class="col-due">Midterm 1 — written exam (20%)</td>
+          </tr>
+          <tr class="row-unreleased">
+            <td class="col-week">10</td>
+            <td class="col-type"><span class="pill pill-Lecture">Lecture (L5)</span></td>
+            <td>
+              <span class="lec-title">Volatility and risk: volatility clustering, VaR/CVaR; ARCH/GARCH models</span>
+            </td>
+            <td class="col-due">Lecture + code walkthrough</td>
+          </tr>
+          <tr class="row-unreleased">
+            <td class="col-week">11</td>
+            <td class="col-type"><span class="pill pill-Seminar">Seminar (S5)</span></td>
+            <td>
+              <span class="lec-title">GARCH and VaR on stock returns</span>
+            </td>
+            <td class="col-due">Exercises on L5</td>
+          </tr>
+          <tr class="row-unreleased">
+            <td class="col-week">12</td>
+            <td class="col-type"><span class="pill pill-Lecture">Lecture (L6)</span></td>
+            <td>
+              <span class="lec-title">Problem formulation (regression vs. classification, target design, multi-step strategies); feature engineering (lags, rolling, technical indicators); Random Forest/XGBoost; model explanation (feature importance, basic SHAP); walk-forward validation and backtesting</span>
+            </td>
+            <td class="col-due">Lecture + notebook</td>
+          </tr>
+          <tr class="">
+            <td class="col-week">13</td>
+            <td class="col-type"><span class="pill pill-Seminar">Seminar (S6)</span></td>
+            <td>
+              <span class="lec-title">ML pipeline: value forecasting and up/down direction prediction; comparison with ARIMA; walk-forward evaluation</span>
+                <ul class="mat-list">
+                  <li><a href="https://www.kaggle.com/code/trongnghia7171/ml-ts-example">Example Notebook: ML</a></li>
+                </ul>
+            </td>
+            <td class="col-due">Exercises on L6</td>
+          </tr>
+          <tr class="row-unreleased">
+            <td class="col-week">14</td>
+            <td class="col-type"><span class="pill pill-Lecture">Lecture (L7)</span></td>
+            <td>
+              <span class="lec-title">Deep learning for time series: LSTM/GRU/1D-CNN; sliding windows; correct scaling; in-class notebook demo</span>
+                <ul class="mat-list">
+                  <li><a href="https://www.kaggle.com/code/trongnghia7171/dl-example">Example Notebook: DL</a></li>
+                </ul>
+            </td>
+            <td class="col-due">Lecture + live demo</td>
+          </tr>
+          <tr class="">
+            <td class="col-week">15</td>
+            <td class="col-type"><span class="pill pill-Presentations">Presentations</span></td>
+            <td>
+              <span class="lec-title">Group project presentations</span>
+                <ul class="mat-list">
+                  <li><a href="Final/final_presentation_guide.html">Final Report Guide &amp; Rubric</a></li>
+                </ul>
+            </td>
+            <td class="col-due">Midterm 2 — group project (20%)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section id="contact" class="section section-alt">
+  <div class="wrap">
+    <h2 class="section-title">Contact</h2>
+    <div class="prose prose-narrow">
+      <p>Questions about the course or projects? Reach out anytime.</p>
+      <p>
+        Email: <a href="mailto:nghiant@neu.edu.vn">nghiant@neu.edu.vn</a><br>
+        Website: <a href="http://nghianguyen7171.github.io/">http://nghianguyen7171.github.io/</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-course">Time Series Analysis and Forecasting</p>
+        <p class="footer-meta">EP16.TOKT11122 · 3 credits · Compulsory</p>
+      </div>
+      <div>
+        <p class="footer-meta">Faculty of Data Science and Artificial Intelligence</p>
+        <p class="footer-meta"><a href="https://neu.edu.vn">National Economics University</a></p>
+        
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project 1: Financial Time Series: Forecasting US Stock Returns · Time Series Analysis and Forecasting</title>
+  <meta name="description" content="Time Series Analysis and Forecasting — EP16.TOKT11122, Faculty of Data Science and Artificial Intelligence, National Economics University.">
+  <link rel="canonical" href="https://nghianguyen7171.github.io/ts_course/">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#top">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="img/NEU%20logo.png" alt="National Economics University logo">
+        <img class="brand-logo" src="img/FDA%20logo.png" alt="Faculty of Data Science and Artificial Intelligence logo">
+        <img class="brand-logo" src="img/bai.png" alt="Business AI Lab logo">
+        <span class="brand-text">
+          <span class="brand-course">Time Series</span>
+          <span class="brand-dept">National Economics University</span>
+        </span>
+      </a>
+  
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html#general">General</a>
+        <a href="index.html#instructor">Instructor</a>
+        <a href="index.html#resources">Resources</a>
+        <a href="index.html#assessment">Assessment</a>
+        <a href="index.html#schedule">Schedule</a>
+        <a href="topics.html" class="is-active" aria-current="page">Projects</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero topic-hero">
+  <div class="wrap topic-hero-inner">
+    <div>
+      <p class="hero-eyebrow">Project 1</p>
+      <h1 class="hero-title">Financial Time Series: Forecasting US Stock Returns</h1>
+      <p class="cta-row">
+        <a class="btn" href="https://colab.research.google.com/github/nghianguyen7171/ts_course/blob/main/notebooks/projects/Finance_starter.ipynb">Starter notebook</a>
+        <a class="btn btn-quiet" href="topics.html">All projects</a>
+      </p>
+    </div>
+    <img class="topic-hero-img" src="Topic/1.Finance_US_Stocks/finance.jpeg" alt="Financial Time Series: Forecasting US Stock Returns">
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <article class="prose prose-narrow">
+      <h2>Overview</h2>
+<p>This project follows Dr. Hung Tran’s course project specification and shares the same structure and grading rubric as Project 2. You forecast next-day US equity log returns and a cost-aware direction signal, then evaluate with time-ordered splits and a transaction-cost backtest.</p>
+<h2>Data</h2>
+<ul>
+<li><strong>Tickers:</strong> AAPL, MSFT, NVDA, TSLA, SPY, QQQ</li>
+<li><strong>Frequency:</strong> daily</li>
+<li><strong>Period:</strong> 2015-01-01 to 2025-01-01</li>
+<li><strong>Source:</strong> <a href="https://github.com/ranaroussi/yfinance"><code>yfinance</code></a><br>Note: with <code>auto_adjust=True</code> (default in recent versions), <code>Close</code> is already the adjusted price.</li>
+</ul>
+<pre><code class="language-python">import yfinance as yf
+import numpy as np
+
+tickers = [&quot;AAPL&quot;, &quot;MSFT&quot;, &quot;NVDA&quot;, &quot;TSLA&quot;, &quot;SPY&quot;, &quot;QQQ&quot;]
+prices = yf.download(tickers, start=&quot;2015-01-01&quot;, end=&quot;2025-01-01&quot;, auto_adjust=True)[&quot;Close&quot;]
+log_ret = np.log(prices / prices.shift(1))
+</code></pre>
+<h2>Targets</h2>
+<ol>
+<li><strong>(R) Regression</strong> — forecast next-day log return (r_{t+1}).</li>
+<li><strong>(C) Classification</strong> — next-day direction using Dr. Hung’s <strong>4-level target framework</strong>:<ul>
+<li><strong>Naive:</strong> (r &gt; 0)</li>
+<li><strong>Fixed threshold (\delta):</strong> 0.1–0.3% for large caps, linked to round-trip transaction cost</li>
+<li><strong>Volatility-adjusted:</strong> (\delta_t = k \cdot \sigma_t) (20-day volatility)</li>
+<li><strong>Trading signal:</strong> (\mathbf{1}[\hat{p} \geq \tau])</li>
+</ul>
+</li>
+</ol>
+<h2>Split and leakage rules</h2>
+<ul>
+<li><strong>80/20</strong> time-ordered train/test split (no shuffling).</li>
+<li>Fit scalers and feature transforms on the <strong>training period only</strong>.</li>
+<li>Include mandatory baselines (e.g., naive forecast, historical mean, majority-class / random direction as appropriate).</li>
+</ul>
+<h2>Evaluation</h2>
+<table>
+<thead>
+<tr>
+<th>Track</th>
+<th>Metrics</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>(R)</td>
+<td>MAE, RMSE</td>
+</tr>
+<tr>
+<td>(C)</td>
+<td>Direction accuracy; precision, recall, F1, AUC vs. a majority-class baseline</td>
+</tr>
+<tr>
+<td>Backtest</td>
+<td>Cumulative return, annualized return, volatility, Sharpe ratio, maximum drawdown, turnover, transaction cost</td>
+</tr>
+</tbody></table>
+<h2>Grading rubric (both projects)</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Weight</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Research question</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Feature engineering without leakage</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Baselines and comparison</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Time-ordered evaluation</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Results tables / figures</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Limitations</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Slides / presentation</td>
+<td>10</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>100</strong></td>
+</tr>
+</tbody></table>
+<h2>Milestones (by seminar)</h2>
+<table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Focus</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>S1</td>
+<td>Data load; returns, volatility, drawdown</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>EDA; decomposition; smoothing</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Stationarity; ARMA</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>ARIMA/SARIMA baseline forecasts</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>GARCH + VaR</td>
+</tr>
+<tr>
+<td>S6</td>
+<td>ML pipeline; walk-forward; backtest</td>
+</tr>
+<tr>
+<td>L7</td>
+<td>Optional LSTM</td>
+</tr>
+<tr>
+<td>Week 15</td>
+<td>Final report + presentation</td>
+</tr>
+</tbody></table>
+<h2>Deliverables</h2>
+<ul>
+<li>Report (PDF), following <a href="Final/final_presentation_guide.html"><code>Final/final_presentation_guide.html</code></a></li>
+<li>Notebook / code link</li>
+<li>Presentation slides</li>
+</ul>
+
+    </article>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="prose prose-narrow">
+      <h2>Starter notebook</h2>
+      <p>
+        The starter notebook contains installation instructions and data loading
+        code to help you get started with this project.
+      </p>
+      <p class="cta-row">
+        <a class="btn" href="https://colab.research.google.com/github/nghianguyen7171/ts_course/blob/main/notebooks/projects/Finance_starter.ipynb">Open starter notebook in Colab</a>
+      </p>
+      <p>
+        <strong>Note:</strong> open the notebook in Colab, or download it from the
+        public course notebooks folder to run locally in Jupyter.
+      </p>
+
+      <h2>Getting started</h2>
+      <p>This project includes:</p>
+      <ul>
+        <li><strong>Project brief</strong> — detailed implementation guide (this page)</li>
+        <li><strong>Starter notebook</strong> — installation and data loading code (Colab link above)</li>
+        <li><strong>Featured image</strong> — visual representation of the project</li>
+      </ul>
+      <p class="cta-row">
+        <a class="btn btn-quiet" href="topics.html">← Back to all projects</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-course">Time Series Analysis and Forecasting</p>
+        <p class="footer-meta">EP16.TOKT11122 · 3 credits · Compulsory</p>
+      </div>
+      <div>
+        <p class="footer-meta">Faculty of Data Science and Artificial Intelligence</p>
+        <p class="footer-meta"><a href="https://neu.edu.vn">National Economics University</a></p>
+        
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
