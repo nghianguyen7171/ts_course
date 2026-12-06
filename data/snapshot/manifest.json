@@ -1,0 +1,123 @@
+{
+  "created_utc": "2026-12-06T13:36:02+00:00",
+  "python": "3.13.6",
+  "pandas": "3.1.2",
+  "finance": {
+    "AAPL": {
+      "rows": 2516,
+      "first": "2015-01-02",
+      "last": "2024-12-31",
+      "sha256": "215b3b4ef0d91b6139515386df55888e5716cc111dc90f30124d078de798431a"
+    },
+    "MSFT": {
+      "rows": 2516,
+      "first": "2015-01-02",
+      "last": "2024-12-31",
+      "sha256": "fb8575669a9813bba2b1d3d7cb81ce62da81cb8e494ef5c3ce3782d217121b61"
+    },
+    "NVDA": {
+      "rows": 2516,
+      "first": "2015-01-02",
+      "last": "2024-12-31",
+      "sha256": "fed87e5f45c131649a5e5c8c808c0a538c967b49847d8c1413e3efffcf0db3a9"
+    },
+    "TSLA": {
+      "rows": 2516,
+      "first": "2015-01-02",
+      "last": "2024-12-31",
+      "sha256": "c79ff64e73f51e78be79fca462f5cd2bed0b8982098814c6d47fcdfa2eb61286"
+    },
+    "SPY": {
+      "rows": 2516,
+      "first": "2015-01-02",
+      "last": "2024-12-31",
+      "sha256": "271d60a135f813bb1bff2fee626a3e46c15d726f234d96ac9e3c577846074ec2"
+    },
+    "QQQ": {
+      "rows": 2516,
+      "first": "2015-01-02",
+      "last": "2024-12-31",
+      "sha256": "45200eca327efe59a025c7b30e651cce01d0c9e615aab7d56ba4282487ce1525"
+    }
+  },
+  "vitaldb": {
+    "66": {
+      "seconds": 9263,
+      "valid_map_minutes": 141,
+      "map_coverage": 0.916,
+      "minutes_below_65": 1,
+      "median_map": 85.0,
+      "sha256": "b9456ff9adc694e69f54d85af9f72f6045dce3194c4d94b534c32bee3a454b89"
+    },
+    "1": {
+      "seconds": 11543,
+      "valid_map_minutes": 171,
+      "map_coverage": 0.891,
+      "minutes_below_65": 31,
+      "median_map": 81.0,
+      "sha256": "a9ab250ffd62dcab0cabcae6292667ba14050b1654267f8d4fedf915f029a396"
+    },
+    "4": {
+      "seconds": 20990,
+      "valid_map_minutes": 327,
+      "map_coverage": 0.937,
+      "minutes_below_65": 23,
+      "median_map": 71.0,
+      "sha256": "d9953dcdeb94a05536b631fea11f2c993a639361907560eef88959110c3e0963"
+    }
+  },
+  "yfinance": "1.8.0",
+  "finance_spec": {
+    "tickers": [
+      "AAPL",
+      "MSFT",
+      "NVDA",
+      "TSLA",
+      "SPY",
+      "QQQ"
+    ],
+    "start": "2015-01-01",
+    "end_exclusive": "2025-01-01",
+    "close": "adjusted (auto_adjust=True)",
+    "source": "Yahoo Finance via yfinance"
+  },
+  "vitaldb_package": "unknown",
+  "vitaldb_selection_log": [
+    {
+      "seconds": 11543,
+      "valid_map_minutes": 171,
+      "map_coverage": 0.891,
+      "minutes_below_65": 31,
+      "median_map": 81.0,
+      "case": 1,
+      "selected": true
+    },
+    {
+      "seconds": 4395,
+      "valid_map_minutes": 0,
+      "map_coverage": 0.0,
+      "minutes_below_65": 0,
+      "median_map": null,
+      "case": 3,
+      "selected": false
+    },
+    {
+      "seconds": 20990,
+      "valid_map_minutes": 327,
+      "map_coverage": 0.937,
+      "minutes_below_65": 23,
+      "median_map": 71.0,
+      "case": 4,
+      "selected": true
+    }
+  ],
+  "vitaldb_spec": {
+    "tracks": {
+      "Solar8000/ART_MBP": "MAP",
+      "Solar8000/HR": "HR",
+      "Solar8000/PLETH_SPO2": "SPO2"
+    },
+    "interval_s": 1,
+    "citation": "Lee H.-C. et al., Scientific Data 9, 279 (2022); PhysioNet doi:10.13026/czw8-9p62"
+  }
+}

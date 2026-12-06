@@ -1,0 +1,11 @@
+# Lecture demo notebooks (Python >= 3.10)
+numpy>=1.26
+pandas>=2.2
+matplotlib>=3.8
+yfinance==1.8.0      # LIVE mode and tools/make_snapshot.py only
+vitaldb==1.7.2       # LIVE mode and tools/make_snapshot.py only
+jupyter
+# tests
+nbformat
+nbconvert
+ipykernel
