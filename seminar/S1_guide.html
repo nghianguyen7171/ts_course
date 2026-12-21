@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seminar S1 — Homework 1: Problem framing (Week 2) · Time Series Analysis and Forecasting</title>
+  <meta name="description" content="Time Series Analysis and Forecasting — EP16.TOKT11122, Faculty of Data Science and Artificial Intelligence, National Economics University.">
+  <link rel="canonical" href="https://nghianguyen7171.github.io/ts_course/">
+  <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#top">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <img class="brand-logo" src="../img/NEU%20logo.png" alt="National Economics University logo">
+        <img class="brand-logo" src="../img/FDA%20logo.png" alt="Faculty of Data Science and Artificial Intelligence logo">
+        <img class="brand-logo" src="../img/bai.png" alt="Business AI Lab logo">
+        <span class="brand-text">
+          <span class="brand-course">Time Series</span>
+          <span class="brand-dept">National Economics University</span>
+        </span>
+      </a>
+  
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html#general">General</a>
+        <a href="../index.html#instructor">Instructor</a>
+        <a href="../index.html#resources">Resources</a>
+        <a href="../index.html#class-rules">Class rules</a>
+        <a href="../index.html#assessment">Assessment</a>
+        <a href="../index.html#schedule">Schedule</a>
+        <a href="../topics.html" >Projects</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+  <div class="wrap">
+    <p class="hero-eyebrow">Week 2 · Seminar S1</p>
+    <h1 class="hero-title hero-title-wide">Seminar S1 — Homework 1: Problem framing (Week 2)</h1>
+    <p class="hero-lead">Requirements, grading rubric and rules for the Homework 1 group presentations.</p>
+    <p class="cta-row">
+      <a class="btn btn-quiet" href="../index.html#schedule">← Teaching plan</a>
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <article class="prose prose-narrow seminar-guide">
+      <h2>Format</h2>
+<ul>
+<li>Group presentation, <strong>5 minutes per group</strong>, then 1–2 questions.</li>
+<li>Each group works on the dataset of its project track (<strong>Finance:</strong> one stock of the six; <strong>Medical:</strong> VitalDB cases 66, 1, 4).</li>
+<li><strong>Nothing to submit.</strong> Bring your slides on a laptop or USB stick.</li>
+</ul>
+<h2>What your 5 minutes must answer</h2>
+<ol>
+<li><strong>Why this problem matters:</strong> who uses the forecast, which decision it supports, and what a wrong forecast costs. Convince the audience that the problem is real, useful and important — give at least one number on its size or consequences.</li>
+<li><strong>What the world is already doing:</strong> a short literature review — at least 3 verifiable sources (papers, existing systems); what they forecast, with which inputs; what is still missing or what your group would do differently.</li>
+<li><strong>Input and output:</strong> name the output column, its formula and its horizon; say what decision label = 1 triggers; every input must be known before the moment of the forecast. Show one figure of your data.</li>
+</ol>
+<p><strong>Suggested structure:</strong> 5–6 slides — Problem → Literature → Data (1 figure) → Input/Output and label meaning → Conclusion.</p>
+<h2>Grading — Step 1: initial group score (out of 10)</h2>
+<p>Given right after the presentation. Each item is worth 1 point (Yes / No).</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Item</th>
+<th>What we check</th>
+<th>Point</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Users</td>
+<td>Who uses the forecast</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Decision</td>
+<td>Which decision the forecast supports</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Number</td>
+<td>At least one number on the size or consequences of the problem</td>
+<td>1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Sources</td>
+<td>At least 3 cited, verifiable sources</td>
+<td>1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>State of the art</td>
+<td>At least one existing approach (what they forecast, with what)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Gap</td>
+<td>What your group would do differently, or what is missing</td>
+<td>1</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Output</td>
+<td>Column name, formula, horizon</td>
+<td>1</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Label meaning</td>
+<td>Label = 1 means who does what</td>
+<td>1</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Valid input</td>
+<td>All inputs known before the forecast time</td>
+<td>1</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Data and time</td>
+<td>One data figure, finished within 5 minutes</td>
+<td>1</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Total</strong></td>
+<td></td>
+<td><strong>10</strong></td>
+</tr>
+</tbody></table>
+<h2>Step 2: Q&amp;A — deducted from the group score</h2>
+<ul>
+<li>The lecturer picks <strong>one member at random</strong> and asks one question (a second one if time allows).</li>
+<li><strong>Correct:</strong> no deduction · <strong>Partly correct:</strong> −1 · <strong>Cannot answer:</strong> −2.</li>
+<li><strong>Rescue:</strong> if the member cannot answer, the group may name another member; a correct rescue reduces the deduction to −1.</li>
+<li><strong>Maximum deduction: 3 points</strong>; the score never goes below 0.</li>
+<li>Sample questions: “If the label is 1, who does what?” · “When is the forecast made, and which input is not yet known at that time?” · “What did one of your sources do?” · “Why does this problem matter?”</li>
+</ul>
+<div class="callout-alert" role="note">
+
+<p>Every member must be able to explain every part of the presentation.</p>
+</div>
+
+<h2>Step 3: Rules</h2>
+<ul>
+<li><strong>Initial score below 5:</strong> the group redoes it once (3-minute re-presentation at the start of Seminar S2, or revised slides within one week); the score after a redo is capped at 7, and the Q&amp;A deduction still applies.</li>
+<li><strong>Absent without a valid reason:</strong> 0 for that member.</li>
+<li><strong>A member reported as not contributing</strong> is asked one question individually; if they cannot answer, −2 for that member only.</li>
+<li><strong>Using AI tools to prepare the work is forbidden</strong> (<a href="../index.html#class-rules">Class rules</a>).</li>
+</ul>
+<h2>Tips</h2>
+<ul>
+<li><strong>Where to look for sources:</strong> Google Scholar; PubMed (medical); SSRN or journals in finance.</li>
+<li><strong>Test your output definition:</strong> you can write it as one line of pandas code.</li>
+</ul>
+
+    </article>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-course">Time Series Analysis and Forecasting</p>
+        <p class="footer-meta">EP16.TOKT11122 · 3 credits · Compulsory</p>
+      </div>
+      <div>
+        <p class="footer-meta">Faculty of Data Science and Artificial Intelligence</p>
+        <p class="footer-meta"><a href="https://neu.edu.vn">National Economics University</a></p>
+        
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
